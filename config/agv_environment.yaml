@@ -1,0 +1,55 @@
+environment:
+  simulator: gazebo_classic
+  world_size_m: [14.0, 10.0]
+  start_pose: [-5.0, -3.25, 0.0]
+  target_pose: [4.8, 1.6, 0.0]
+
+agv_model:
+  name: husky_a200_agv
+  drive_type: four_wheel_skid_steer_via_diff_drive_plugin
+  envelope_m:
+    length: 1.08
+    width: 0.68
+    height: 0.46
+  chassis_m:
+    length: 1.0074
+    width: 0.5709
+    height: 0.2675
+  mass_estimate_kg: 44.4
+  wheel:
+    radius_m: 0.17775
+    width_m: 0.1143
+    separation_m: 0.57095
+  limits:
+    max_linear_velocity_mps: 1.2
+    max_angular_velocity_radps: 1.5
+    recommended_linear_accel_mps2: 0.8
+  sensors:
+    lidar:
+      frame: front_lidar_link
+      type: 2d_safety_lidar
+      range_m: [0.08, 18.0]
+      horizontal_fov_rad: 6.28318
+      samples: 721
+    imu:
+      frame: imu_link
+      rate_hz: 100
+    front_camera:
+      frame: front_camera_link
+      resolution: [640, 480]
+      range_m: [0.12, 8.0]
+
+rotating_target:
+  model: rotating_target
+  radius_m: 0.40
+  angular_velocity_radps: 0.30
+  orbit_reference_radius_m: 1.75
+  docking_marker: front_red_face
+
+scene_objects:
+  racks: 6
+  walls: true
+  safety_bollards: 2
+  semantic_zones:
+    - start_zone
+    - orbit_zone

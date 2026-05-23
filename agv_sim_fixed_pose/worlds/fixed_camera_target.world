@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="fixed_camera_target">
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>30.0</update_rate>
+    </plugin>
+
+    <gravity>0 0 -9.81</gravity>
+    <physics name="ode_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.78 0.82 0.86 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="key_light" type="directional">
+      <pose>-2 -2 5 0.4 0.6 0</pose>
+      <diffuse>0.95 0.95 0.90 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>0.4 0.25 -0.9</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 -0.02 0 0 0</pose>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <geometry><box><size>5.0 4.0 0.04</size></box></geometry>
+        </collision>
+        <visual name="floor_visual">
+          <geometry><box><size>5.0 4.0 0.04</size></box></geometry>
+          <material><ambient>0.32 0.34 0.36 1</ambient><diffuse>0.36 0.38 0.40 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <name>fixed_pose_target</name>
+      <uri>model://fixed_pose_target</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <name>fixed_pose_camera</name>
+      <uri>model://fixed_pose_camera</uri>
+      <pose>-2.2 0 0.55 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

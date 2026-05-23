@@ -1,0 +1,48 @@
+agv_target_pose_estimator:
+  ros__parameters:
+    use_sim_time: true
+
+    use_odom_camera_pose: true
+    pointcloud_topic: /agv/left_side_depth/points
+    odom_topic: /agv/odom
+    link_states_topic: /gazebo/link_states
+    target_link_name: rotating_target::turntable
+
+    pose_topic: /target/docking_ring_pose
+    yaw_topic: /target/docking_ring_phase
+    confidence_topic: /target/docking_ring_confidence
+    yaw_error_topic: /target/docking_ring_yaw_error
+    visual_error_topic: /target/visual_error
+    marker_topic: /target/agv_cad_pose_markers
+    scene_cloud_topic: /target/agv_cad_scene_crop
+    model_cloud_topic: /target/agv_cad_model_fit
+
+    target_x: 4.8
+    target_y: 1.6
+    target_z: 0.18
+    target_angular_velocity: 0.15
+
+    camera_offset_x: 0.030
+    camera_offset_y: 0.252
+    camera_offset_z: 0.170
+    camera_yaw_offset: 1.57079632679
+
+    crop_min_x: -0.95
+    crop_max_x: 0.95
+    crop_min_y: -0.95
+    crop_max_y: 0.95
+    crop_min_z: 0.03
+    crop_max_z: 1.25
+
+    model_voxel: 0.025
+    scene_voxel: 0.025
+    global_yaw_step: 0.0872664626
+    tracking_yaw_window: 3.2
+    refine_window: 0.16
+    max_match_distance: 0.090
+    process_rate_hz: 3.0
+    min_scene_points: 300
+    max_camera_target_distance: 2.7
+    confidence_threshold: 0.34
+    publish_debug_clouds: true
+    log_period: 1.0

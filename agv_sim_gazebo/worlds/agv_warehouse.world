@@ -1,0 +1,245 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="agv_warehouse">
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>30.0</update_rate>
+    </plugin>
+
+    <gravity>0 0 -9.81</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <physics name="ode_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>80</iters>
+          <sor>1.0</sor>
+        </solver>
+        <constraints>
+          <cfm>0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>0.1</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <scene>
+      <ambient>0.45 0.47 0.50 1</ambient>
+      <background>0.78 0.82 0.86 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="warehouse_area_light_1" type="point">
+      <pose>-3 -3 5.8 0 0 0</pose>
+      <diffuse>0.95 0.95 0.88 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.35</constant>
+        <linear>0.02</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+    <light name="warehouse_area_light_2" type="point">
+      <pose>4 3 5.8 0 0 0</pose>
+      <diffuse>0.95 0.95 0.88 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>14</range>
+        <constant>0.35</constant>
+        <linear>0.02</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 -0.02 0 0 0</pose>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <geometry>
+            <box>
+              <size>14.0 10.0 0.04</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>10.0</mu>
+                <mu2>10.0</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>100000000.0</kp>
+                <kd>20.0</kd>
+                <max_vel>0.02</max_vel>
+                <min_depth>0.001</min_depth>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="concrete_floor">
+          <geometry>
+            <box>
+              <size>14.0 10.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.32 0.34 1</ambient>
+            <diffuse>0.34 0.36 0.38 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+        <visual name="center_lane">
+          <pose>0 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>12.0 0.05 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.44 0.44 0.44 1</ambient>
+            <diffuse>0.48 0.48 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="start_zone">
+          <pose>-5.0 -3.25 0.026 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.4 1.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.40 0.40 0.40 0.55</ambient>
+            <diffuse>0.46 0.46 0.46 0.55</diffuse>
+          </material>
+        </visual>
+        <visual name="orbit_zone">
+          <pose>4.8 1.6 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>1.75</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.38 0.38 0.38 0.30</ambient>
+            <diffuse>0.44 0.44 0.44 0.30</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="warehouse_walls">
+      <static>true</static>
+      <link name="walls">
+        <collision name="north_wall_collision">
+          <pose>0 5.05 1.0 0 0 0</pose>
+          <geometry><box><size>14.2 0.10 2.0</size></box></geometry>
+        </collision>
+        <visual name="north_wall_visual">
+          <pose>0 5.05 1.0 0 0 0</pose>
+          <geometry><box><size>14.2 0.10 2.0</size></box></geometry>
+          <material><ambient>0.48 0.48 0.48 1</ambient><diffuse>0.56 0.56 0.56 1</diffuse></material>
+        </visual>
+        <collision name="south_wall_collision">
+          <pose>0 -5.05 1.0 0 0 0</pose>
+          <geometry><box><size>14.2 0.10 2.0</size></box></geometry>
+        </collision>
+        <visual name="south_wall_visual">
+          <pose>0 -5.05 1.0 0 0 0</pose>
+          <geometry><box><size>14.2 0.10 2.0</size></box></geometry>
+          <material><ambient>0.48 0.48 0.48 1</ambient><diffuse>0.56 0.56 0.56 1</diffuse></material>
+        </visual>
+        <collision name="west_wall_collision">
+          <pose>-7.05 0 1.0 0 0 0</pose>
+          <geometry><box><size>0.10 10.2 2.0</size></box></geometry>
+        </collision>
+        <visual name="west_wall_visual">
+          <pose>-7.05 0 1.0 0 0 0</pose>
+          <geometry><box><size>0.10 10.2 2.0</size></box></geometry>
+          <material><ambient>0.48 0.48 0.48 1</ambient><diffuse>0.56 0.56 0.56 1</diffuse></material>
+        </visual>
+        <collision name="east_wall_collision">
+          <pose>7.05 0 1.0 0 0 0</pose>
+          <geometry><box><size>0.10 10.2 2.0</size></box></geometry>
+        </collision>
+        <visual name="east_wall_visual">
+          <pose>7.05 0 1.0 0 0 0</pose>
+          <geometry><box><size>0.10 10.2 2.0</size></box></geometry>
+          <material><ambient>0.48 0.48 0.48 1</ambient><diffuse>0.56 0.56 0.56 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <name>rack_a1</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>-2.4 2.85 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rack_a2</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>-2.4 1.25 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rack_b1</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>1.0 2.85 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rack_b2</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>1.0 1.25 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rack_c1</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>-2.4 -1.25 0 0 0 0</pose>
+    </include>
+    <include>
+      <name>rack_c2</name>
+      <uri>model://warehouse_rack</uri>
+      <pose>1.0 -1.25 0 0 0 0</pose>
+    </include>
+
+    <model name="safety_bollards">
+      <static>true</static>
+      <link name="bollards">
+        <visual name="bollard_1">
+          <pose>3.15 0.05 0.35 0 0 0</pose>
+          <geometry><cylinder><radius>0.08</radius><length>0.70</length></cylinder></geometry>
+          <material><ambient>1.0 0.72 0.04 1</ambient><diffuse>1.0 0.72 0.04 1</diffuse></material>
+        </visual>
+        <collision name="bollard_1_collision">
+          <pose>3.15 0.05 0.35 0 0 0</pose>
+          <geometry><cylinder><radius>0.08</radius><length>0.70</length></cylinder></geometry>
+        </collision>
+        <visual name="bollard_2">
+          <pose>3.15 3.10 0.35 0 0 0</pose>
+          <geometry><cylinder><radius>0.08</radius><length>0.70</length></cylinder></geometry>
+          <material><ambient>1.0 0.72 0.04 1</ambient><diffuse>1.0 0.72 0.04 1</diffuse></material>
+        </visual>
+        <collision name="bollard_2_collision">
+          <pose>3.15 3.10 0.35 0 0 0</pose>
+          <geometry><cylinder><radius>0.08</radius><length>0.70</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <include>
+      <name>rotating_target</name>
+      <uri>model://rotating_target</uri>
+      <pose>4.8 1.6 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

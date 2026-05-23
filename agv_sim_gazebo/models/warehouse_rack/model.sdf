@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="warehouse_rack">
+    <static>true</static>
+    <link name="rack">
+      <collision name="rack_collision">
+        <pose>0 0 0.85 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.4 0.82 1.7</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="left_front_post">
+        <pose>1.16 0.38 0.85 0 0 0</pose>
+        <geometry><box><size>0.055 0.055 1.70</size></box></geometry>
+        <material><ambient>0.95 0.62 0.08 1</ambient><diffuse>0.95 0.62 0.08 1</diffuse></material>
+      </visual>
+      <visual name="right_front_post">
+        <pose>-1.16 0.38 0.85 0 0 0</pose>
+        <geometry><box><size>0.055 0.055 1.70</size></box></geometry>
+        <material><ambient>0.95 0.62 0.08 1</ambient><diffuse>0.95 0.62 0.08 1</diffuse></material>
+      </visual>
+      <visual name="left_back_post">
+        <pose>1.16 -0.38 0.85 0 0 0</pose>
+        <geometry><box><size>0.055 0.055 1.70</size></box></geometry>
+        <material><ambient>0.95 0.62 0.08 1</ambient><diffuse>0.95 0.62 0.08 1</diffuse></material>
+      </visual>
+      <visual name="right_back_post">
+        <pose>-1.16 -0.38 0.85 0 0 0</pose>
+        <geometry><box><size>0.055 0.055 1.70</size></box></geometry>
+        <material><ambient>0.95 0.62 0.08 1</ambient><diffuse>0.95 0.62 0.08 1</diffuse></material>
+      </visual>
+      <visual name="lower_front_beam">
+        <pose>0 0.38 0.52 0 0 0</pose>
+        <geometry><box><size>2.38 0.045 0.075</size></box></geometry>
+        <material><ambient>0.08 0.16 0.34 1</ambient><diffuse>0.08 0.16 0.34 1</diffuse></material>
+      </visual>
+      <visual name="upper_front_beam">
+        <pose>0 0.38 1.36 0 0 0</pose>
+        <geometry><box><size>2.38 0.045 0.075</size></box></geometry>
+        <material><ambient>0.08 0.16 0.34 1</ambient><diffuse>0.08 0.16 0.34 1</diffuse></material>
+      </visual>
+      <visual name="lower_back_beam">
+        <pose>0 -0.38 0.52 0 0 0</pose>
+        <geometry><box><size>2.38 0.045 0.075</size></box></geometry>
+        <material><ambient>0.08 0.16 0.34 1</ambient><diffuse>0.08 0.16 0.34 1</diffuse></material>
+      </visual>
+      <visual name="upper_back_beam">
+        <pose>0 -0.38 1.36 0 0 0</pose>
+        <geometry><box><size>2.38 0.045 0.075</size></box></geometry>
+        <material><ambient>0.08 0.16 0.34 1</ambient><diffuse>0.08 0.16 0.34 1</diffuse></material>
+      </visual>
+      <visual name="pallet_box_left">
+        <pose>-0.62 0 0.76 0 0 0</pose>
+        <geometry><box><size>0.82 0.58 0.36</size></box></geometry>
+        <material><ambient>0.46 0.32 0.18 1</ambient><diffuse>0.46 0.32 0.18 1</diffuse></material>
+      </visual>
+      <visual name="pallet_box_right">
+        <pose>0.60 0 0.76 0 0 0</pose>
+        <geometry><box><size>0.78 0.55 0.32</size></box></geometry>
+        <material><ambient>0.42 0.29 0.16 1</ambient><diffuse>0.42 0.29 0.16 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

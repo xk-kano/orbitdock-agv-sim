@@ -1,0 +1,374 @@
+<?xml version="1.0"?>
+<robot name="agv_pro_home" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find agv_sim_description)/urdf/materials.xacro"/>
+
+  <!-- Meshes copied from ~/agv/src/agv_pro_description/meshes. -->
+  <xacro:property name="mesh_dir" value="package://agv_sim_description/meshes/agv_pro_home"/>
+  <xacro:property name="orbbec_mesh_dir" value="package://agv_sim_description/meshes/orbbec"/>
+  <xacro:property name="wheel_radius" value="0.0761"/>
+  <xacro:property name="wheel_width" value="0.0463"/>
+  <xacro:property name="wheel_separation" value="0.3598"/>
+  <xacro:property name="drive_wheel_diameter" value="0.130"/>
+
+  <xacro:macro name="box_inertial" params="mass x y z">
+    <inertial>
+      <mass value="${mass}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="${mass * (y*y + z*z) / 12.0}"
+        ixy="0"
+        ixz="0"
+        iyy="${mass * (x*x + z*z) / 12.0}"
+        iyz="0"
+        izz="${mass * (x*x + y*y) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertial_y" params="mass radius length">
+    <inertial>
+      <mass value="${mass}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia
+        ixx="${mass * (3.0 * radius * radius + length * length) / 12.0}"
+        ixy="0"
+        ixz="0"
+        iyy="${0.5 * mass * radius * radius}"
+        iyz="0"
+        izz="${mass * (3.0 * radius * radius + length * length) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="wheel" params="name mesh x y z collision_y mass">
+    <link name="${name}_link">
+      <xacro:cylinder_inertial_y mass="${mass}" radius="${wheel_radius}" length="${wheel_width}"/>
+      <visual name="${name}_visual">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/${mesh}"/>
+        </geometry>
+        <material name="agv_rubber"/>
+      </visual>
+      <collision name="${name}_collision">
+        <origin xyz="0 ${collision_y} 0" rpy="1.57079632679 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>5.0</mu>
+              <mu2>5.0</mu2>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>100000000.0</kp>
+              <kd>10.0</kd>
+              <max_vel>0.02</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+    </joint>
+    <gazebo reference="${name}_link">
+      <material>Gazebo/Black</material>
+      <mu1>5.0</mu1>
+      <mu2>5.0</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.020" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0076254 -0.00023134 0.06693" rpy="0 0 0"/>
+      <mass value="19.236"/>
+      <inertia
+        ixx="0.14436"
+        ixy="0.0012037"
+        ixz="0.0019458"
+        iyy="0.24191"
+        iyz="0.0044629"
+        izz="0.33755"/>
+    </inertial>
+    <visual name="base_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${mesh_dir}/base_link.stl"/>
+      </geometry>
+      <material name="agv_body_blue"/>
+    </visual>
+    <collision name="base_collision">
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.5307 0.3510 0.1500"/>
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <xacro:wheel
+    name="right_rear_wheel"
+    mesh="wheel_rb_link.stl"
+    x="-0.171806101587598"
+    y="-0.179900399999999"
+    z="0.0518836514526621"
+    collision_y="0.02315"
+    mass="8.0"/>
+  <xacro:wheel
+    name="right_front_wheel"
+    mesh="wheel_rf_link.stl"
+    x="-0.17181"
+    y="0.1799"
+    z="0.051884"
+    collision_y="-0.02315"
+    mass="8.0"/>
+  <xacro:wheel
+    name="left_front_wheel"
+    mesh="wheel_lf_link.stl"
+    x="0.17128"
+    y="0.1799"
+    z="0.052"
+    collision_y="-0.02315"
+    mass="8.0"/>
+  <xacro:wheel
+    name="left_rear_wheel"
+    mesh="wheel_lb_link.stl"
+    x="0.17128"
+    y="-0.1799"
+    z="0.052"
+    collision_y="0.02315"
+    mass="8.0"/>
+
+  <link name="laser_link">
+    <xacro:box_inertial mass="0.35" x="0.0667" y="0.0665" z="0.0360"/>
+    <visual name="laser_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${mesh_dir}/laser_link.stl"/>
+      </geometry>
+      <material name="agv_lidar_black"/>
+    </visual>
+    <collision name="laser_collision">
+      <origin xyz="-0.004 0 0.0065" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.067 0.067 0.036"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.17891 0 0.20928" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+  </joint>
+
+  <link name="scan_link"/>
+  <joint name="scan_joint" type="fixed">
+    <origin xyz="0 0 0.055" rpy="0 0 0"/>
+    <parent link="laser_link"/>
+    <child link="scan_link"/>
+  </joint>
+
+  <gazebo reference="scan_link">
+    <material>Gazebo/Black</material>
+    <sensor type="ray" name="front_safety_lidar">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>20</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>721</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.08</min>
+          <max>18.0</max>
+          <resolution>0.015</resolution>
+        </range>
+      </ray>
+      <plugin name="front_safety_lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <namespace>/agv</namespace>
+          <remapping>~/out:=scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>scan_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <link name="camera_link">
+    <xacro:box_inertial mass="0.10" x="0.05" y="0.04" z="0.03"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.23191 0 0.14928" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+  </joint>
+  <gazebo reference="camera_link">
+    <sensor type="camera" name="front_rgb_camera">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>15</update_rate>
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>30.0</far>
+        </clip>
+      </camera>
+      <plugin name="front_rgb_camera_plugin" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/agv</namespace>
+        </ros>
+        <frame_name>camera_link</frame_name>
+        <camera_name>front_camera</camera_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <link name="left_side_camera_body_link">
+    <xacro:box_inertial mass="0.12" x="0.045" y="0.055" z="0.035"/>
+    <visual name="left_side_camera_standoff">
+      <origin xyz="-0.065 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.120 0.025 0.025"/>
+      </geometry>
+      <material name="agv_dark_graphite"/>
+    </visual>
+    <visual name="left_side_camera_orbbec_body">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="${orbbec_mesh_dir}/femto_bolt.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="agv_panel_grey"/>
+    </visual>
+  </link>
+
+  <joint name="left_side_camera_body_joint" type="fixed">
+    <origin xyz="0.030 0.220 0.170" rpy="0 0 1.57079632679"/>
+    <parent link="base_link"/>
+    <child link="left_side_camera_body_link"/>
+  </joint>
+
+  <link name="left_side_camera_link">
+    <xacro:box_inertial mass="0.01" x="0.01" y="0.01" z="0.01"/>
+  </link>
+  <joint name="left_side_camera_joint" type="fixed">
+    <origin xyz="0.030 0.252 0.170" rpy="0 0 1.57079632679"/>
+    <parent link="base_link"/>
+    <child link="left_side_camera_link"/>
+  </joint>
+  <link name="left_side_camera_optical_frame"/>
+  <joint name="left_side_camera_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+    <parent link="left_side_camera_link"/>
+    <child link="left_side_camera_optical_frame"/>
+  </joint>
+  <gazebo reference="left_side_camera_link">
+    <material>Gazebo/Grey</material>
+    <sensor type="camera" name="left_side_rgb_camera">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>20</update_rate>
+      <camera>
+        <horizontal_fov>1.2217304764</horizontal_fov>
+        <image>
+          <width>800</width>
+          <height>600</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>20.0</far>
+        </clip>
+      </camera>
+      <plugin name="left_side_rgb_camera_plugin" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/agv</namespace>
+        </ros>
+        <frame_name>left_side_camera_optical_frame</frame_name>
+        <camera_name>left_side_camera</camera_name>
+      </plugin>
+    </sensor>
+    <sensor type="depth" name="left_side_depth_camera">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <update_rate>15</update_rate>
+      <camera>
+        <horizontal_fov>1.2217304764</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <depth_camera>
+        </depth_camera>
+        <clip>
+          <near>0.08</near>
+          <far>4.0</far>
+        </clip>
+      </camera>
+      <plugin name="left_side_depth_camera_plugin" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/agv</namespace>
+        </ros>
+        <frame_name>left_side_camera_optical_frame</frame_name>
+        <camera_name>left_side_depth</camera_name>
+        <min_depth>0.10</min_depth>
+        <max_depth>4.0</max_depth>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="-0.17181 -0.0270532 0.14928" rpy="0 0 1.5707"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+  <gazebo>
+    <plugin name="agv_planar_drive" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <namespace>/agv</namespace>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+      </ros>
+
+      <update_rate>100</update_rate>
+      <publish_rate>50</publish_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <covariance_x>0.001</covariance_x>
+      <covariance_y>0.001</covariance_y>
+      <covariance_yaw>0.03</covariance_yaw>
+    </plugin>
+  </gazebo>
+</robot>

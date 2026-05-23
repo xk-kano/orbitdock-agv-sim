@@ -1,0 +1,40 @@
+fixed_camera_pose_estimator:
+  ros__parameters:
+    use_sim_time: true
+
+    pointcloud_topic: /fixed_pose/fixed_depth/points
+    link_states_topic: /gazebo/link_states
+    target_link_name: fixed_pose_target::turntable
+
+    pose_topic: /fixed_pose/estimated_target_pose
+    yaw_topic: /fixed_pose/estimated_yaw
+    confidence_topic: /fixed_pose/confidence
+    yaw_error_topic: /fixed_pose/yaw_error
+    marker_topic: /fixed_pose/pose_markers
+    scene_cloud_topic: /fixed_pose/scene_crop
+    model_cloud_topic: /fixed_pose/model_fit
+
+    camera_x: -2.2
+    camera_y: 0.0
+    camera_z: 0.55
+    camera_yaw: 0.0
+    target_angular_velocity: 0.15
+
+    crop_min_x: -0.85
+    crop_max_x: 0.85
+    crop_min_y: -0.85
+    crop_max_y: 0.85
+    crop_min_z: 0.03
+    crop_max_z: 1.25
+
+    model_voxel: 0.025
+    scene_voxel: 0.018
+    global_yaw_step: 0.0872664626
+    tracking_yaw_window: 0.8
+    refine_window: 0.16
+    max_match_distance: 0.075
+    process_rate_hz: 6.0
+    min_scene_points: 120
+    confidence_threshold: 0.35
+    publish_debug_clouds: true
+    log_period: 1.0

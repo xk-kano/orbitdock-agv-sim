@@ -1,0 +1,28 @@
+# ROS2 / colcon generated files
+/build/
+/install/
+/log/
+
+# Runtime outputs
+/.ros/
+*.bag
+*.db3
+*.mcap
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Gazebo / RViz local state
+*.log
+*.rviz.bak
+
+# Large external experiments and pretrained weights are not part of the main repo.
+/third_party/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*~
+.DS_Store
